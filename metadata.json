@@ -1,0 +1,6 @@
+{
+  "name": "التفوق – ALTAFAWQ",
+  "description": "بوابة مركزية لعرض وتحميل وإدارة التطبيقات التعليمية والعلمية مع لوحة تحكم إدارية متكاملة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

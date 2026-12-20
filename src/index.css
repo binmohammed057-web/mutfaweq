@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-altafawq-navy: #15366B;
+  --color-altafawq-navy-dark: #0F2852;
+  --color-altafawq-royal: #2166C1;
+  --color-altafawq-sky: #47B5E8;
+  --color-altafawq-canvas: #F5F8FC;
+  --color-altafawq-ink: #192B45;
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+
+  /* Arabic font-calibrated line-height tokens (Alexandria display & IBM Plex Sans Arabic body/UI) */
+  --leading-tight: 1.38;
+  --leading-snug: 1.48;
+  --leading-normal: 1.64;
+  --leading-relaxed: 1.84;
+  --leading-loose: 1.98;
+  --leading-display-tight: 1.38;
+  --leading-display: 1.44;
+  --leading-heading: 1.48;
+  --leading-body: 1.84;
+  --leading-prose: 1.94;
+  --leading-ui: 1.55;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    background-color: #F5F8FC;
+    color: #192B45;
+    font-synthesis-weight: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    direction: rtl;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F5F8FC;
+    color: #192B45;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    line-height: 1.78;
+    font-feature-settings: "ss01" on;
+  }
+
+  /* Alexandria geometric display headings — modern architectural Arabic rhythm */
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+
+  h1 {
+    line-height: var(--leading-display-tight);
+  }
+
+  h2 {
+    line-height: var(--leading-display);
+  }
+
+  h3 {
+    line-height: var(--leading-heading);
+  }
+
+  h4 {
+    line-height: 1.54;
+  }
+
+  /* IBM Plex Sans Arabic body, subtitles & reading rhythm */
+  p {
+    line-height: var(--leading-body);
+  }
+
+  li {
+    line-height: 1.8;
+  }
+
+  /* Balanced Arabic UI & form controls */
+  input, select, button, label, th, td {
+    line-height: var(--leading-ui);
+  }
+
+  textarea {
+    line-height: 1.78;
+  }
+
+  [lang="en"], [dir="ltr"] {
+    line-height: 1.5;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hero-wave-bg {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(71, 181, 232, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(33, 102, 193, 0.08), transparent 42%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5F8FC 65%, #EDF4FC 100%);
+}
+
+.app-card-shadow {
+  box-shadow: 0 10px 30px -18px rgba(21, 54, 107, 0.16), 0 1px 3px rgba(21, 54, 107, 0.05);
+}
+
+.soft-panel-shadow {
+  box-shadow: 0 18px 42px -24px rgba(21, 54, 107, 0.22), 0 2px 6px rgba(21, 54, 107, 0.04);
+}
+
+.card-lift {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 20px 38px -20px rgba(21, 54, 107, 0.24), 0 2px 6px rgba(21, 54, 107, 0.05);
+}

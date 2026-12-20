@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated platform user with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor", "viewer"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AppItem": {
+      "title": "AppItem",
+      "description": "Educational or scientific application managed by ALTAFAWQ.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameEn": { "type": "string", "maxLength": 120 },
+        "subtitleAr": { "type": "string", "maxLength": 180 },
+        "shortDescription": { "type": "string", "maxLength": 360 },
+        "fullDescription": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetAudience": { "type": "string", "maxLength": 180 },
+        "iconUrl": { "type": "string", "maxLength": 2000 },
+        "coverUrl": { "type": "string", "maxLength": 2000 },
+        "videoUrl": { "type": "string", "maxLength": 2000 },
+        "requirements": { "type": "string", "maxLength": 800 },
+        "currentVersion": { "type": "string", "maxLength": 40 },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "lastUpdatedDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["available", "beta", "coming_soon", "paused"] },
+        "isPublished": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "androidMode": { "type": "string", "enum": ["apk", "play_store", "unavailable"] },
+        "androidUrl": { "type": "string", "maxLength": 2000 },
+        "androidFileName": { "type": "string", "maxLength": 160 },
+        "iosMode": { "type": "string", "enum": ["app_store", "testflight", "unavailable"] },
+        "iosUrl": { "type": "string", "maxLength": 2000 },
+        "grades": { "type": "array" },
+        "subjects": { "type": "array" },
+        "features": { "type": "array" },
+        "platforms": { "type": "array" },
+        "galleryUrls": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "nameAr",
+        "category",
+        "status",
+        "isPublished",
+        "isFeatured",
+        "isDeleted",
+        "sortOrder",
+        "androidMode",
+        "iosMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppVersion": {
+      "title": "AppVersion",
+      "description": "Release version record linked to an application and platform.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appNameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "platform": { "type": "string", "enum": ["android", "ios"] },
+        "versionNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "downloadMode": { "type": "string", "enum": ["apk", "play_store", "app_store", "testflight", "unavailable"] },
+        "downloadUrl": { "type": "string", "maxLength": 2000 },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "releaseNotes": { "type": "string", "maxLength": 1200 },
+        "publishedDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "archived", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "appNameAr", "platform", "versionNumber", "downloadMode", "status", "createdAt", "updatedAt"]
+    },
+    "MediaFile": {
+      "title": "MediaFile",
+      "description": "Uploaded or linked asset metadata for icons, covers, gallery, and APK files.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["icon", "cover", "gallery", "apk", "other"] },
+        "url": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "sizeLabel": { "type": "string", "maxLength": 40 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "appId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "url", "uploadedBy", "createdAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question for the platform or a specific app.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 3, "maxLength": 2500 },
+        "scope": { "type": "string", "enum": ["platform", "app"] },
+        "appId": { "type": "string", "maxLength": 128 },
+        "sortOrder": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "scope", "sortOrder", "isPublished", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Message sent by visitors through the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "read", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subject", "message", "status", "createdAt"]
+    },
+    "DownloadEvent": {
+      "title": "DownloadEvent",
+      "description": "Analytics event distinguishing page views, download clicks, APK starts, and store visits.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appSlug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "appNameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "eventType": { "type": "string", "enum": ["page_view", "android_click", "ios_click", "apk_download_start", "store_visit"] },
+        "platform": { "type": "string", "enum": ["android", "ios", "web", "unknown"] },
+        "versionNumber": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "appSlug", "appNameAr", "eventType", "platform", "createdAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Site-wide settings and editable CMS content documents.",
+      "type": "object",
+      "properties": {
+        "heroPhoneImageUrl": { "type": "string", "maxLength": 2000 },
+        "heroPhoneTitle": { "type": "string", "maxLength": 100 },
+        "heroPhoneSubtitle": { "type": "string", "maxLength": 140 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "PhoneScreenMedia": {
+      "title": "PhoneScreenMedia",
+      "description": "Uploaded compressed raster screenshot for the homepage phone showcase (stored separately at siteConfig/phoneScreen).",
+      "type": "object",
+      "properties": {
+        "dataUrl": { "type": "string", "maxLength": 450000 },
+        "fileName": { "type": "string", "maxLength": 160 },
+        "mimeType": { "type": "string", "enum": ["", "image/jpeg", "image/png", "image/webp"] },
+        "sizeBytes": { "type": "number", "minimum": 0, "maximum": 450000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dataUrl", "fileName", "mimeType", "sizeBytes", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable administrative audit log record.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "entityType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "entityName": { "type": "string", "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "action", "entityType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "RBAC user accounts and profiles."
+    },
+    "/apps/{appId}": {
+      "schema": { "$ref": "#/entities/AppItem" },
+      "description": "Educational and scientific application catalog."
+    },
+    "/appVersions/{versionId}": {
+      "schema": { "$ref": "#/entities/AppVersion" },
+      "description": "Multi-platform version releases for each application."
+    },
+    "/mediaFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/MediaFile" },
+      "description": "Registered media assets and APK file links."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Platform and application-specific FAQ entries."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact form inquiries."
+    },
+    "/downloadEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/DownloadEvent" },
+      "description": "Page views, download clicks, APK starts, and store visit telemetry."
+    },
+    "/siteConfig/{docId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "CMS text content and platform settings."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable admin audit log."
+    }
+  }
+}
